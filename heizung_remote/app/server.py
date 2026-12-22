@@ -67,11 +67,15 @@ HAUSTUER = "lock.nuki"
 WERTE = {
     "verbrauch": "sensor.hausverbrauch",
     "akku": "sensor.maxxi1_batterie_ladestand",
-    "kueche": "sensor.heizkorperregler_pkuche_temperatur",
+    "temperatur": "sensor.rti_tek_sthzb_temperatur",
+    "feuchte": "sensor.rti_tek_sthzb_luftfeuchtigkeit",
 }
+VIPER_WEG = "input_boolean.viper_ist_weg"
+VIPER_SEIT = "input_datetime.viper_draussen_seit"
 ENTITIES = [
     *(e for paar in RAEUME.values() for e in paar), GAS, GAS_SKRIPT, GAS_WUNSCH, BRENNER, FRUEHSTUECK,
     WW_IST, WW_ZIEL, WW_LAEDT, *OFEN.values(), OFEN_KUEHLT, OFEN_NACHLEGEN, OFEN_VERLAUF, HAUSTUER, *WERTE.values(),
+    VIPER_WEG, VIPER_SEIT,
 ]
 # Eine einzige Abfrage nur für die nötigen Entitäten statt /api/states mit allen
 VORLAGE = (
@@ -270,6 +274,9 @@ def aufbereiten(w):
         "fruehstueck": s(FRUEHSTUECK) if s(FRUEHSTUECK) in ZEITEN else None,
         "warmwasser": {"ist": zahl(s(WW_IST)), "ziel": zahl(s(WW_ZIEL)), "laedt": s(WW_LAEDT) == "on"},
         "haustuer": s(HAUSTUER) if s(HAUSTUER) not in weg else None,
+        "viper": None if s(VIPER_WEG) in weg else {
+            "weg": s(VIPER_WEG) == "on",
+            "seit": s(VIPER_SEIT) if s(VIPER_WEG) == "on" and s(VIPER_SEIT) not in weg else None},
         **{k: zahl(s(e)) for k, e in WERTE.items()},
     }
 

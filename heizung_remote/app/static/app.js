@@ -141,7 +141,7 @@ function malen() {
   setz('brenner', g.da ? (g.brenner ? 'Brenner an' : 'Brenner aus') : ''); $('brenner').classList.toggle('an', g.brenner);
 
   const zeit = gilt('frueh', daten.fruehstueck), h = parseInt(zeit, 10);
-  setz('fruehtext', isNaN(h) ? '' : `· täglich ${h - 1}:30 bis ${h + 1}:00`);
+  setz('fruehtext', isNaN(h) ? 'aus' : `täglich ${h - 1}:30 bis ${h + 1}:00`);
   document.querySelectorAll('[data-zeit]').forEach(b => an(b, b.dataset.zeit === zeit));
 
   const w = daten.warmwasser;
@@ -152,7 +152,15 @@ function malen() {
   setz('haustuer', { locked: 'Verriegelt', unlocked: 'Entriegelt', locking: 'Verriegelt …', unlocking: 'Entriegelt …', open: 'Offen', jammed: 'Klemmt' }[daten.haustuer] || '–');
   setz('verbrauch', daten.verbrauch == null ? '–' : f(daten.verbrauch, 0) + ' W');
   setz('akku', daten.akku == null ? '–' : f(daten.akku, 0) + ' %');
-  setz('kueche', daten.kueche == null ? '–' : f(daten.kueche) + ' °C');
+  setz('klima', [daten.temperatur == null ? '' : f(daten.temperatur) + ' °C', daten.feuchte == null ? '' : f(daten.feuchte, 0) + ' %'].filter(Boolean).join(' · '));
+  setz('viper', viperText(daten.viper));
+}
+function viperText(v) {
+  if (!v) return '–';
+  if (!v.weg) return 'Daheim';
+  const t = v.seit ? new Date(v.seit.replace(' ', 'T')) : null;
+  if (!t || isNaN(t)) return 'Draußen';
+  return 'Draußen seit ' + (t.toDateString() === new Date().toDateString() ? t.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) : t.toLocaleDateString('de-DE', { weekday: 'short' }));
 }
 /* Stufen wie auf dem Wallpanel: 30 / 60 / 85 / 90 Grad, Vorlauf-Warnung ab 80 Grad */
 function ofen(o) {

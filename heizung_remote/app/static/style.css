@@ -23,6 +23,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #60a5fa;outline-offse
 .vier{grid-template-columns:repeat(4,minmax(0,1fr))}
 .kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .kopf small{display:block}
+.frueh{margin:14px 0 8px}.frueh h3{margin:0}
+#klima{font-size:17px;font-weight:600;white-space:nowrap}
 .gross{font-size:34px;font-weight:300;line-height:1;white-space:nowrap}
 .fest button{min-height:64px;font-size:23px;font-weight:500}
 .schritt{margin-top:8px;align-items:center;text-align:center}
