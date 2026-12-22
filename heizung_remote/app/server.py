@@ -11,6 +11,7 @@ import ipaddress
 import json
 import logging
 import os
+import re
 import secrets
 import ssl
 import time
@@ -36,6 +37,8 @@ MAX_SPERRE = 4 * 3600      # Obergrenze der wachsenden Sperre in Sekunden
 MAX_SITZUNGEN = 50
 CACHE_SEKUNDEN = 4.0       # so lange gilt eine HA-Abfrage für alle Browser
 MAX_BEFEHLE = 60           # Befehle pro Minute und Sitzung
+FREIGABE_SEKUNDEN = 10.0   # so lange gilt der gelesene Zustand des Freigabe-Schalters
+FREIGABE_FRIST = 600.0     # so lange zählt ein "an" weiter, wenn HA gerade nicht antwortet
 WARMWASSER_ABSTAND = 60.0  # Sekunden zwischen zwei Warmwasser-Ladungen
 
 RAEUME = {
@@ -189,10 +192,55 @@ class HA:
                 return werte
             return self.cache
 
+    async def zustand(self, entity_id):
+        vorlage = "{{ states(" + json.dumps(entity_id) + ") }}"
+        async with self.s.post(f"{HA_URL}/template", headers=self.headers, json={"template": vorlage}) as r:
+            r.raise_for_status()
+            return (await r.text()).strip()
+
     async def dienst(self, name, data):
         async with self.s.post(f"{HA_URL}/services/{name}", headers=self.headers, json=data) as r:
             r.raise_for_status()
         self.cache, self.stand = None, self.stand + 1
+
+
+class Freigabe:
+    """Die Seite ist nur benutzbar, solange der Schalter aus nur_wenn_an eingeschaltet ist.
+
+    Im Zweifel bleibt sie zu. Nur wenn HA kurz nicht antwortet, etwa bei einem Neustart,
+    zählt ein zuvor gelesenes "an" noch FREIGABE_FRIST Sekunden weiter.
+    """
+
+    def __init__(self):
+        self.lock = asyncio.Lock()
+        self.entity, self.offen, self.gelesen, self.zuletzt_an = None, None, -1e9, -1e9
+
+    async def pruefen(self, app):
+        entity = str(current_options(app).get("nur_wenn_an") or "").strip()
+        if not entity:
+            return True
+        async with self.lock:
+            if entity != self.entity:
+                self.entity, self.offen, self.gelesen, self.zuletzt_an = entity, None, -1e9, -1e9
+            jetzt = time.monotonic()
+            if jetzt - self.gelesen <= FREIGABE_SEKUNDEN:
+                return self.offen
+            zustand = "ungültiger Name"
+            if re.fullmatch(r"[a-z_]+\.[a-z0-9_]+", entity):
+                try:
+                    zustand = await app["ha"].zustand(entity)
+                except Exception as e:  # noqa: BLE001
+                    zustand = type(e).__name__
+            jetzt = time.monotonic()
+            if zustand == "on":
+                self.zuletzt_an = jetzt
+            elif zustand == "off":
+                self.zuletzt_an = -1e9
+            offen = jetzt - self.zuletzt_an <= FREIGABE_FRIST
+            if offen != self.offen:
+                log.info("Seite %s (%s: %s)", "freigegeben" if offen else "gesperrt", entity, zustand)
+            self.offen, self.gelesen = offen, jetzt
+            return offen
 
 
 def zahl(wert):
@@ -261,6 +309,10 @@ async def security(request, handler):
             and request.headers.get("Origin", "").split("://", 1)[-1] == request.host
         ):
             resp = json_error(403, "Anfrage abgelehnt")
+        elif not await request.app["freigabe"].pruefen(request.app):
+            text = "Zurzeit nicht verfügbar"
+            resp = (json_error(403, text, gesperrt=True) if request.path.startswith("/api/")
+                    else web.Response(status=403, text=text))
         else:
             resp = await handler(request)
     except web.HTTPException as e:
@@ -513,7 +565,7 @@ async def lebenszyklus(app):
 def build_app(options, ssl_ctx=None):
     app = web.Application(middlewares=[security], client_max_size=4096)
     app["options"], app["options_stand"] = options, None
-    app["ssl_ctx"], app["sperre"] = ssl_ctx, Sperre()
+    app["ssl_ctx"], app["sperre"], app["freigabe"] = ssl_ctx, Sperre(), Freigabe()
     app["sitzungen"], app["heim"], app["pin_letzte"] = geraete_laden(), {}, {}
     app["pin_lock"], app["ww_letzte"] = asyncio.Lock(), -1e9
     app.cleanup_ctx.append(lebenszyklus)

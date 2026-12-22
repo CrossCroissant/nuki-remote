@@ -29,6 +29,7 @@ geschützt mit PIN. Unabhängig vom Add-on „Nuki Remote“: eigene PINs, eigen
 | `vertrauen_tage` | `7` | Dauer für „Diesem Gerät vertrauen“, `0` blendet das Häkchen aus |
 | `heimnetz_ohne_pin` | `false` | Geräte im Heimnetz brauchen keine PIN (siehe unten, vorher prüfen) |
 | `heimnetz` | leer | Heimnetz, zum Beispiel `"192.168.1.0/24"` |
+| `nur_wenn_an` | `input_boolean.mama_und_papa_daheim` | Seite nur benutzbar, solange dieser Schalter an ist, leer = immer (siehe unten) |
 | `max_fehlversuche` | `5` | Falsche PINs bis zur Sperre |
 | `sperre_minuten` | `15` | Dauer der ersten Sperre |
 | `ssl`, `certfile`, `keyfile` | `true`, `fullchain.pem`, `privkey.pem` | HTTPS mit dem Zertifikat aus `/ssl` |
@@ -48,6 +49,17 @@ Eine PIN mit `aktiv: false` gilt sofort nicht mehr, auch auf bereits angemeldete
 - Erlaubt sind nur: Sollwert von Küche und Flur (5 bis 30 °C), die drei Gasheizungstasten, die Frühstückszeit
   und das einmalige Aufheizen des Warmwassers. Die Haustür wird nur angezeigt.
 - Das Zugriffstoken von Home Assistant verlässt das Add-on nie.
+
+## Nur wenn jemand daheim war
+
+Ist der Schalter aus `nur_wenn_an` aus, antwortet die Seite auf alles nur mit „Zurzeit nicht verfügbar“, auch auf richtige
+PINs, auf vertrauenswürdigen Geräten und im WLAN. Der Schalter wird höchstens alle 10 Sekunden neu gelesen.
+
+„Mama und Papa daheim“ schaltet sich ein, wenn Mama oder Papa mit ihrer PIN die Haustür öffnen, und 7 Tage nach dem letzten
+Öffnen wieder aus. Von unterwegs lässt sich die Seite danach nur freigeben, indem jemand den Schalter in Home Assistant einschaltet.
+
+Antwortet Home Assistant nicht, bleibt eine freigegebene Seite noch 10 Minuten offen. Ist der Schalter umbenannt oder
+gelöscht, bleibt sie zu. Vertrauenswürdige Geräte bleiben gespeichert, ihre Frist läuft normal weiter.
 
 ## Heimnetz ohne PIN
 

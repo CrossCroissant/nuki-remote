@@ -1,5 +1,5 @@
 name: Heizung Remote
-version: "1.0.0"
+version: "1.1.0"
 slug: heizung_remote
 description: Eigenständige Handy-Webseite für Heizkörper, Gasheizung und Warmwasser, geschützt mit PIN
 url: https://github.com/CrossCroissant/nuki-remote
@@ -23,6 +23,7 @@ options:
   vertrauen_tage: 7
   heimnetz_ohne_pin: false
   heimnetz: ""
+  nur_wenn_an: input_boolean.mama_und_papa_daheim
   max_fehlversuche: 5
   sperre_minuten: 15
   ssl: true
@@ -37,6 +38,7 @@ schema:
   vertrauen_tage: int(0,365)
   heimnetz_ohne_pin: bool
   heimnetz: str?
+  nur_wenn_an: str?
   max_fehlversuche: int(3,20)
   sperre_minuten: int(5,1440)
   ssl: bool

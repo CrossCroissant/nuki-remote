@@ -20,6 +20,12 @@ function planen(ms) { clearTimeout(uhr); if (!document.hidden) uhr = setTimeout(
 async function laden() {
   const n = ++abfrageNr, fertig = Object.entries(offen).filter(([, o]) => o.fertig), d = await ruf('/api/status');
   if (n !== abfrageNr) return;
+  if (d.gesperrt) {
+    daten = null; offen = {};
+    if ($('frage').open) $('frage').close();
+    $('laden').textContent = d.text; zeig('laden');
+    return planen(60000);
+  }
   if (d.ok && !d.angemeldet) return zeigAnmeldung(d);
   if (d.ok) {
     for (const [k, o] of fertig) if (offen[k] === o) delete offen[k];
