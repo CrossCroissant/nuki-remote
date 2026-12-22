@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f2f4" media="(prefers-color-scheme: light)">
+<title>Heizung</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<p id="laden" class="mitte">Wird geladen …</p>
+
+<main id="anmeldung" class="mitte" hidden>
+  <form id="pinform" autocomplete="on">
+    <h1>Heizung</h1>
+    <input type="text" name="username" value="Heizung" autocomplete="username" hidden>
+    <label for="pin">PIN eingeben</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" required>
+    <label id="vertrauenzeile"><input id="vertrauen" type="checkbox"><span>Diesem Gerät vertrauen<small id="vertrauentext"></small></span></label>
+    <button id="pinknopf" class="voll">Anmelden</button>
+    <p id="pintext" role="alert"></p>
+  </form>
+</main>
+
+<main id="seite" hidden>
+  <header><h1>Heizung</h1><span id="verbindung" role="status"></span><button id="abmelden" class="leise">Abmelden</button></header>
+
+  <section class="karte raum" data-raum="kueche"></section>
+  <section class="karte raum" data-raum="flur"></section>
+
+  <section class="karte ofen">
+    <svg id="bogen" viewBox="0 0 140 118" aria-hidden="true"></svg>
+    <div>
+      <h2 id="ofentext"></h2>
+      <dl><div><dt>Vorlauf</dt><dd id="vorlauf"></dd></div><div><dt>Rücklauf</dt><dd id="ruecklauf"></dd></div><div><dt>Trend</dt><dd id="trend"></dd></div></dl>
+      <svg id="kurve" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <small id="kurventext"></small>
+    </div>
+  </section>
+
+  <section class="karte">
+    <div class="kopf"><div><h2>Gasheizung</h2><small id="gastext"></small></div><strong id="brenner"></strong></div>
+    <div class="reihe drei gas">
+      <button data-gas="komfort90"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4M9.5 2.5h5M18.5 6.5l1.2-1.2"/></svg>Komfort 90 min</button>
+      <button data-gas="komfort"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3L7 7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>Komfort ein</button>
+      <button data-gas="spar"><svg viewBox="0 0 24 24"><path d="M5 19C4 10 10 5 20 4.5C20 14.5 15 19.5 8 17M5 21c1-5 4-8.5 9-10.5"/></svg>Sparbetrieb</button>
+    </div>
+    <h3>Frühstück um <small id="fruehtext"></small></h3>
+    <div class="reihe vier" id="frueh"></div>
+    <button id="warmwasser" class="breit"><span><b>Warmwasser vorbereiten</b><small id="wwtext"></small></span><span class="gross" id="wwist"></span></button>
+  </section>
+
+  <section class="werte">
+    <div class="karte"><small>Haustür</small><b id="haustuer"></b></div>
+    <div class="karte"><small>Verbrauch</small><b id="verbrauch"></b></div>
+    <div class="karte"><small>Akku</small><b id="akku"></b></div>
+    <div class="karte"><small>Wohnzimmer</small><b id="wohnzimmer"></b></div>
+  </section>
+  <small id="adresse"></small>
+</main>
+
+<dialog id="frage"><p>Warmwasser jetzt einmal aufheizen?</p><div class="reihe zwei"><button id="nein">Abbrechen</button><button id="ja" class="voll">Aufheizen</button></div></dialog>
+<div id="hinweis" role="alert" hidden></div>
+</body>
+</html>

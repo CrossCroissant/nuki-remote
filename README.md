@@ -11,3 +11,8 @@ Geschützte Fernsteuerung der Nuki-Haustür als eigenständige Webseite (PIN-Sit
 2. **Nuki Remote** installieren, Optionen prüfen und starten.
 
 Details siehe [nuki_remote/DOCS.md](nuki_remote/DOCS.md).
+
+## Weiteres Add-on: Heizung Remote
+
+Handy-Webseite für Heizkörper, Gasheizung und Warmwasser mit eigener PIN, unabhängig von der Tür.
+Details siehe [heizung_remote/DOCS.md](heizung_remote/DOCS.md).

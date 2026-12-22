@@ -1,0 +1,65 @@
+:root{color-scheme:dark light;--grund:#111;--karte:#1c1c1c;--rand:#303030;--taste:#2e2e2e;--text:#e8e8e8;--leise:#a0a0a0;--grau:#94a3b8}
+@media (prefers-color-scheme:light){:root{--grund:#f2f2f4;--karte:#fff;--rand:#dcdce0;--taste:#e9e9ec;--text:#1b1b1d;--leise:#62626a;--grau:#64748b}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--grund);color:var(--text);font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:22px;font-weight:600}h2{font-size:17px;font-weight:600}
+h3{font-size:15px;font-weight:600;margin:14px 0 8px}
+small{color:var(--leise);font-size:13px;font-weight:400}
+#seite{max-width:500px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));display:grid;gap:10px}
+header{display:flex;align-items:center;gap:12px;padding:0 4px}
+#verbindung{flex:1;color:#ef4444;font-size:13px}
+.karte{background:var(--karte);border:1px solid var(--rand);border-radius:18px;padding:14px;min-width:0}
+button{font:inherit;color:inherit;background:var(--taste);border:0;border-radius:14px;min-height:56px;padding:6px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:active{opacity:.65}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.leise{background:none;min-height:44px;color:var(--leise);font-size:14px;padding:6px 8px}
+.voll{background:#c2410c;color:#fff;font-weight:600}
+.reihe{display:grid;gap:8px}
+.zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.kopf small{display:block}
+.gross{font-size:34px;font-weight:300;line-height:1;white-space:nowrap}
+.fest button{min-height:64px;font-size:23px;font-weight:500}
+.schritt{margin-top:8px;align-items:center;text-align:center}
+.schritt button{font-size:28px;line-height:1}
+.schritt b{font-size:23px;font-weight:600}
+button.an{color:#fff;font-weight:700;background:#c2410c}
+button.an.kalt{background:#2563eb}button.an.heiss{background:#dc2626}
+button.an.spar{background:#15803d}button.an.aus{background:#6b7280}
+.gas button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:100px;padding:14px 4px 10px;font-size:14px;font-weight:600;line-height:1.2}
+.gas svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gas button:not(.an) svg{color:var(--leise)}
+#frueh button{font-size:17px;font-weight:600;padding:6px 2px}
+.breit{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:76px;margin-top:10px;padding:10px 14px;text-align:left}
+.breit b{display:block;font-size:17px;font-weight:600}
+#brenner{font-size:14px;color:var(--grau);white-space:nowrap}
+#brenner.an{color:#f97316}
+.ofen{display:flex;align-items:center;gap:14px}
+.ofen>div{flex:1;min-width:0}
+#bogen{width:112px;flex:none}
+#bogen text{font-size:36px;font-weight:300;fill:var(--text);text-anchor:middle}
+.ofen dl{display:flex;gap:16px;margin:6px 0}
+.ofen dt{font-size:12px;color:var(--leise)}
+.ofen dd{font-size:18px;font-weight:600;white-space:nowrap}
+#kurve{display:block;width:100%;height:32px}
+.werte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.werte .karte{padding:10px 14px}
+.werte small,.werte b{display:block}
+.werte b{font-weight:600}
+.mitte{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;color:var(--leise)}
+form{width:min(320px,100%);display:grid;gap:12px;color:var(--text);text-align:center}
+input{font:inherit;font-size:26px;letter-spacing:.25em;text-align:center;width:100%;height:60px;border-radius:14px;border:1px solid var(--rand);background:var(--karte);color:var(--text)}
+#vertrauenzeile{display:flex;align-items:center;gap:12px;min-height:48px;text-align:left;cursor:pointer}
+#vertrauenzeile input{width:24px;height:24px;flex:none;margin:0;accent-color:#c2410c}
+#vertrauenzeile small{display:block}
+#adresse{text-align:center}
+#pintext{min-height:2.6em;color:var(--leise)}
+dialog{border:1px solid var(--rand);border-radius:18px;background:var(--karte);color:var(--text);padding:20px;width:min(340px,calc(100vw - 32px))}
+dialog p{font-size:18px;margin-bottom:18px;text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#hinweis{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#b91c1c;color:#fff;padding:12px 18px;border-radius:14px;text-align:center}
