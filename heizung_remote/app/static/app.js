@@ -152,7 +152,7 @@ function malen() {
   setz('haustuer', { locked: 'Verriegelt', unlocked: 'Entriegelt', locking: 'Verriegelt …', unlocking: 'Entriegelt …', open: 'Offen', jammed: 'Klemmt' }[daten.haustuer] || '–');
   setz('verbrauch', daten.verbrauch == null ? '–' : f(daten.verbrauch, 0) + ' W');
   setz('akku', daten.akku == null ? '–' : f(daten.akku, 0) + ' %');
-  setz('wohnzimmer', daten.wohnzimmer == null ? '–' : f(daten.wohnzimmer) + ' °C');
+  setz('kueche', daten.kueche == null ? '–' : f(daten.kueche) + ' °C');
 }
 /* Stufen wie auf dem Wallpanel: 30 / 60 / 85 / 90 Grad, Vorlauf-Warnung ab 80 Grad */
 function ofen(o) {

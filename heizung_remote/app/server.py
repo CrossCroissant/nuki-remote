@@ -67,7 +67,7 @@ HAUSTUER = "lock.nuki"
 WERTE = {
     "verbrauch": "sensor.hausverbrauch",
     "akku": "sensor.maxxi1_batterie_ladestand",
-    "wohnzimmer": "sensor.atc_1125_temperature",
+    "kueche": "sensor.heizkorperregler_pkuche_temperatur",
 }
 ENTITIES = [
     *(e for paar in RAEUME.values() for e in paar), GAS, GAS_SKRIPT, GAS_WUNSCH, BRENNER, FRUEHSTUECK,

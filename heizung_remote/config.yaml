@@ -1,5 +1,5 @@
 name: Heizung Remote
-version: "1.1.0"
+version: "1.1.1"
 slug: heizung_remote
 description: Eigenständige Handy-Webseite für Heizkörper, Gasheizung und Warmwasser, geschützt mit PIN
 url: https://github.com/CrossCroissant/nuki-remote
